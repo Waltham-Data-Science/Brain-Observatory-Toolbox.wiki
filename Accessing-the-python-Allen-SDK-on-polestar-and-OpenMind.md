@@ -7,7 +7,7 @@ Below are instructions for setting up how to access the python Allen SDK on MIT'
 * Download the Anaconda installation script: 
     curl -LO https://repo.continuum.io/archive/Anaconda2-4.4.0-Linux-x86_64.sh
 * Run the script: 
-    bash Anaconda2-4.4.0-Linux-x86_64.sh
+    'bash Anaconda2-4.4.0-Linux-x86_64.sh'
 should be installed in /home/xf15/Anaconda2
 * When it asks if it should add the Anaconda path to your PATH variable in ~/.bashrc, say yes. This will give you access to Anaconda regardless of which Openmind environment you are using. If you say no, you will have to add it to your path variable somewhere else.
 * Finish by deleting the Anaconda installation script:
