@@ -2,8 +2,10 @@
 
 Below are instructions for setting up how to access the python Allen SDK on MIT's computer systems: Polestar and Openmind. 
 
+## Accessing the Allen SDK on OpenMind (and polestar?)
+
 1. Install Anaconda
-* Change into your directory (e.g. /home/xf15)
+* Change into your directory (e.g. /home/<user_name>)
 * Download the Anaconda installation script: 
     `curl -LO https://repo.continuum.io/archive/Anaconda2-4.4.0-Linux-x86_64.sh`
 * Run the script: 
