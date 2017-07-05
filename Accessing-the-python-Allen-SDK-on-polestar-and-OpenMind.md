@@ -12,7 +12,8 @@ should be installed in /home/xf15/Anaconda2
 * When it asks if it should add the Anaconda path to your PATH variable in ~/.bashrc, say yes. This will give you access to Anaconda regardless of which Openmind environment you are using. If you say no, you will have to add it to your path variable somewhere else.
 * Finish by deleting the Anaconda installation script:
     `rm Anaconda2-4.4.0-Linux-x86_64.sh`
-2. Make the changes to ~/.bashrc effective: `source ~/.bashrc`
+2. Make the changes to ~/.bashrc effective:
+ `source ~/.bashrc`
 3. In your root environment, install the newest version of AllenSDK-0.13.2:
     `pip install allensdk`
 
