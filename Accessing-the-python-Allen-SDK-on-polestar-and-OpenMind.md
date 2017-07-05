@@ -5,16 +5,16 @@ Below are instructions for setting up how to access the python Allen SDK on MIT'
 1. Install Anaconda
 * Change into your directory (e.g. /home/xf15)
 * Download the Anaconda installation script: 
-    curl -LO https://repo.continuum.io/archive/Anaconda2-4.4.0-Linux-x86_64.sh
+    `curl -LO https://repo.continuum.io/archive/Anaconda2-4.4.0-Linux-x86_64.sh`
 * Run the script: 
     `bash Anaconda2-4.4.0-Linux-x86_64.sh`
 should be installed in /home/xf15/Anaconda2
 * When it asks if it should add the Anaconda path to your PATH variable in ~/.bashrc, say yes. This will give you access to Anaconda regardless of which Openmind environment you are using. If you say no, you will have to add it to your path variable somewhere else.
 * Finish by deleting the Anaconda installation script:
-    rm Anaconda2-4.4.0-Linux-x86_64.sh
-2. Make the changes to ~/.bashrc effective: source ~/.bashrc
+    `rm Anaconda2-4.4.0-Linux-x86_64.sh`
+2. Make the changes to ~/.bashrc effective: `source ~/.bashrc`
 3. In your root environment, install the newest version of AllenSDK-0.13.2:
-    pip install allensdk
+    `pip install allensdk`
 
 (reference: https://github.mit.edu/MGHPCC/OpenMind/issues/1333)
 
