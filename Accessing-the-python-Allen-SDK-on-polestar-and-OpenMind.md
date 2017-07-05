@@ -23,12 +23,10 @@ should be automatically installed as
 (reference: https://github.mit.edu/MGHPCC/OpenMind/issues/1333)
 
 
+
 ## Using the Allen SDK
 
-Log on to one of the OpenMind using 
-If using polestar: 
-
-To start the spyder IDE from the prompt type: `spyder &`
+Log on to one of the OpenMind or polestar nodes. To start the spyder IDE from the prompt type: `spyder &`.
 
 
 
