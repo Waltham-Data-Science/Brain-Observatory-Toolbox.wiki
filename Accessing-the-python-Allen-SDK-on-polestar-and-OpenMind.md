@@ -26,7 +26,7 @@ should be automatically installed as
 
 ## Using the Allen SDK
 
-Log on to one of the OpenMind or polestar nodes. To start the spyder IDE from the prompt type: `spyder &`.
+Log on to one of the OpenMind or polestar nodes. To start the spyder IDE from the prompt type: `spyder &`
 
 
 
