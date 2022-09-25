@@ -43,8 +43,9 @@ Retrieved data files (NWB and otherwise) are cached locally in the "cloud cache"
 Item data are further cached in memory (i.e., within a MATLAB session) using [`memoize`](https://www.mathworks.com/help/matlab/ref/memoize.html)
 
 ### On Demand Property Caching
-Lazy-load property values are stored in the `property_cache` property of the `OnDemandProps` mixin (`bot.item.mixin.OnDemandProps`)
+Lazy-load property values* are stored in the `property_cache` property of the `OnDemandProps` mixin (`bot.item.mixin.OnDemandProps`)
 
+(*) At moment specifically for linked file properties
 
 ## Future Possibilities
 
@@ -61,8 +62,3 @@ Issue note suggests possible ambiguity in how LFP/CSD are displayed.
 * Does "Manifest' uniquely refer to item tables? If so, why is there a SaveManifest in both CloudCacher & ObjectCacher classes? 
 * Is current memoization logic in the `bot.internal.XXXManifest` classes as clear/effective as it could be? 
 * Could in-memory caching be applied fruitfully to the item tables? applied fruitfully atop other forms of BOT file-based caching? Currently it's only for 
-* Is there any
-
-
-This should be user-optional, in consideration of user memory. 
-
