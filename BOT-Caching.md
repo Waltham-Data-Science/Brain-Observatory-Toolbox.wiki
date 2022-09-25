@@ -1,0 +1,68 @@
+At the moment, a cache concept appears in numerous ways across the BOT, with both user-facing aspects & developer-facing aspects
+
+# User Facing
+
+The Cache folder is (and increasingly needs to be) user-facing, to allow configuration of its location & sometimes manual operations.
+
+Many of the BOT caches are implemented as files stored within this folder.
+
+# Developer Facing
+
+## File Based Caching
+
+The `bot.internal.cache` object manages file-based caching including: 
+* Item Manifest caching 
+* Data Table Caching
+* Data File Caching 
+
+### Item Table ("Manifest") Caching
+
+Tables of BOT items (aka "item manifests") are cached locally as the "object cache" as follows:
+
+* The object cache is a single .MAT file whose variables map each dataset to its own MAT file
+* Each dataset MAT files stores the dataset tables as variables
+
+This caching is implemented in a general way via the `bot.internal.ObjectCacher`; but appears only to be used for item table caching. 
+
+### Data Table Caching
+Tables returned by the API (other than the item tables) are cached locally in the "cloud cache" as follows:
+
+* The cloud cache is a single .MAT file whose variables map API calls to files
+* Retrieved table contents are stored in MAT files as structures
+
+### Data File Caching 
+
+Retrieved data files (NWB and otherwise) are cached locally in the "cloud cache" as follows:
+
+* The cloud cache is a single .MAT file whose variables map API calls to files
+* Retrieved files are stored directly within the "external" folder hierarchy
+
+## In-Memory Caching
+
+### Item Data Caching
+Item data are further cached in memory (i.e., within a MATLAB session) using [`memoize`](https://www.mathworks.com/help/matlab/ref/memoize.html)
+
+### On Demand Property Caching
+Lazy-load property values are stored in the `property_cache` property of the `OnDemandProps` mixin (`bot.item.mixin.OnDemandProps`)
+
+
+## Future Possibilities
+
+### Property Value Caching ([Issue #79](https://github.com/emeyers/Brain-Observatory-Toolbox/issues/79)]
+In principle it could make sense to cache retrieved 'on demand' property values for use in future BOT sessions. 
+
+### On-Demand Property Cache Display ([Issue #75](https://github.com/emeyers/Brain-Observatory-Toolbox/issues/75)]
+Maybe file size can be used for coarse estimate of property retrieval time?
+Issue note suggests possible ambiguity in how LFP/CSD are displayed. 
+
+## Open Questions
+* Confirm `fetch_ABO_query()` is defunct
+* Why are retrieved tables stored as structures? Are these created by BOT or how webread reads the RESTful response directly? 
+* Does "Manifest' uniquely refer to item tables? If so, why is there a SaveManifest in both CloudCacher & ObjectCacher classes? 
+* Is current memoization logic in the `bot.internal.XXXManifest` classes as clear/effective as it could be? 
+* Could in-memory caching be applied fruitfully to the item tables? applied fruitfully atop other forms of BOT file-based caching? Currently it's only for 
+* Is there any
+
+
+This should be user-optional, in consideration of user memory. 
+
