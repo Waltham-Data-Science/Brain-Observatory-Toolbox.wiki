@@ -39,8 +39,10 @@ Retrieved data files (NWB and otherwise) are cached locally in the "cloud cache"
 
 ## In-Memory Caching
 
-### Item Data Caching
-Item data are further cached in memory (i.e., within a MATLAB session) using [`memoize`](https://www.mathworks.com/help/matlab/ref/memoize.html)
+### Item Table Caching
+Item tables are further cached in memory (i.e., within a MATLAB session) using [`memoize`](https://www.mathworks.com/help/matlab/ref/memoize.html) within the respective `bot.item.internal.XXXManifest` classes
+
+This includes in-memory memoization of "annotated" & otherwise updated item tables for display
 
 ### On Demand Property Caching
 Lazy-load property values* are stored in the `property_cache` property of the `OnDemandProps` mixin (`bot.item.mixin.OnDemandProps`)
@@ -61,4 +63,5 @@ Issue note suggests possible ambiguity in how LFP/CSD are displayed.
 * Why are retrieved tables stored as structures? Are these created by BOT or how webread reads the RESTful response directly? 
 * Does "Manifest' uniquely refer to item tables? If so, why is there a SaveManifest in both CloudCacher & ObjectCacher classes? 
 * Is current memoization logic in the `bot.internal.XXXManifest` classes as clear/effective as it could be? 
-* Could in-memory caching be applied fruitfully to the item tables? applied fruitfully atop other forms of BOT file-based caching? Currently it's only for 
+* Why are experiments/cells/sessions not handled in a uniform way? 
+* Clarify the original & annotated tables for Ephys
