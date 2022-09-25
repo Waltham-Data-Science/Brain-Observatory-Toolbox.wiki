@@ -4,8 +4,6 @@ At the moment, a cache concept appears in numerous ways across the BOT, with bot
 
 The Cache folder is (and increasingly needs to be) user-facing, to allow configuration of its location & sometimes manual operations.
 
-Many of the BOT caches are implemented as files stored within this folder.
-
 # Developer Facing
 
 ## File Based Caching
