@@ -49,12 +49,12 @@ Lazy-load property values* are stored in the `property_cache` property of the `O
 
 ## Future Possibilities
 
-### Property Value Caching ([Issue #79](https://github.com/emeyers/Brain-Observatory-Toolbox/issues/79)]
+### Property Value File Caching ([Issue #79](https://github.com/emeyers/Brain-Observatory-Toolbox/issues/79)]
 In principle it could make sense to cache retrieved 'on demand' property values for use in future BOT sessions. 
 
 ### On-Demand Property Cache Display ([Issue #75](https://github.com/emeyers/Brain-Observatory-Toolbox/issues/75)]
 Maybe file size can be used for coarse estimate of property retrieval time?
-Issue note suggests possible ambiguity in how LFP/CSD are displayed. 
+Issue note suggests possible ambiguity in how LFP/CSD are displayed? 
 
 ## Open Questions
 * Confirm `fetch_ABO_query()` is defunct
