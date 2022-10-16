@@ -57,9 +57,13 @@ Maybe file size can be used for coarse estimate of property retrieval time?
 Issue note suggests possible ambiguity in how LFP/CSD are displayed? 
 
 ## Open Questions
-* Confirm `fetch_ABO_query()` is defunct
-* Why are retrieved tables stored as structures? Are these created by BOT or how webread reads the RESTful response directly? 
-* Does "Manifest' uniquely refer to item tables? If so, why is there a SaveManifest in both CloudCacher & ObjectCacher classes? 
-* Is current memoization logic in the `bot.internal.XXXManifest` classes as clear/effective as it could be? 
 * Why are experiments/cells/sessions not handled in a uniform way? 
+* Does "Manifest' uniquely refer to item tables? If so, why is there a SaveManifest in both CloudCacher & ObjectCacher classes? 
+
+## Answered Questions
+* Confirm `fetch_ABO_query()` is defunct?
+** Confirmed, it appears that way
+* Why are retrieved tables stored as structures? Are these created by BOT or how webread reads the RESTful response directly? 
+** The latter, driven by `webread`
 * Clarify the original & annotated tables for Ephys
+** Annotated tables are joined tables with some other updates (renamed columns, added columns w computed values)
