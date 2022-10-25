@@ -1,14 +1,14 @@
 ## EH
 ### Manifest classes for item tables
 * There is a lot of commonality between the `OphysManifest` class and the `EphysManifest` class. It would make sense to gather this in a superclass, and the `Manifest` class is an obvious candidate. Would that be ok to do, or would that violate some principles of design?
-** VI: Agree with this instinct. Okay from my end. I think your next question gets why it wasn't done on the first-pass OOP refactor. 
+   * VI: Agree with this instinct. Okay from my end. I think your next question gets why it wasn't done on the first-pass OOP refactor. 
 
 * The `Ephys`- and `OphysManifest` classes do not have the same internal logic for retrieving and caching manifests. In the `OphysManifest`, all the different tables are fetched and put into a struct and immediately added to the disk cache, whereas in the `EphysManifest` they are handled more individually and the final processed tables are initially cached in memory, and only added to the disk cache when the property get method for particular item types are invoked. Is there a particular reason for this (i.e performance considerations during retrieval)?
-** VI: Great that you're analyzing this. Perhaps DM has insights.
+   * VI: Great that you're analyzing this. Perhaps DM has insights.
 
 
 * Would it be cleaner to use the `OnDemandProperties` mixin for memory caching of tables in the `Manifest` classes?
-** VI: So far OnDemandProperties has only been used for user-facing properties of item object properties. I guess adapting to private properties would be fairly trivial, but would have to analyze wrt to how intertwined/specialized it is for item objects today. Conceptually seems sound, but would tend to prioritize lower if it doesn't prove highly straightforward.
+   * VI: So far OnDemandProperties has only been used for user-facing properties of item object properties. I guess adapting to private properties would be fairly trivial, but would have to analyze wrt to how intertwined/specialized it is for item objects today. Conceptually seems sound, but would tend to prioritize lower if it doesn't prove highly straightforward.
 
 * What is the purpose of the `UpdateManifests` method - Why is it called update? It seems more like a clear/reset method...
 
