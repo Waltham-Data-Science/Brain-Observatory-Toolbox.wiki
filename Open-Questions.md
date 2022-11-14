@@ -5,6 +5,7 @@
 
 * The `Ephys`- and `OphysManifest` classes do not have the same internal logic for retrieving and caching manifests. In the `OphysManifest`, all the different tables are fetched and put into a struct and immediately added to the disk cache, whereas in the `EphysManifest` they are handled more individually and the final processed tables are initially cached in memory, and only added to the disk cache when the property get method for particular item types are invoked. Is there a particular reason for this (i.e performance considerations during retrieval)?
    * VI: Great that you're analyzing this. Perhaps DM has insights.
+   * DM: The `EphysManifest` handling adheres very closely to the Allen SDK. The `OphysManifest` handling predates my involvement, but it's also the case that `OphysManifest` tables are much much smaller, so re-fetching or re-processing portions is less costly. So the additional caching of `EPhysManifest` might anyway be warranted.
 
 
 * Would it be cleaner to use the `OnDemandProperties` mixin for memory caching of tables in the `Manifest` classes?
@@ -16,8 +17,10 @@
 
 
 ### Caching / API
-* In the `bot.internal.cache/CachedApiCall` method, there are a lot of optional arguments, like: `nPageSize`, `strFormat`, `strRMAPrefix`, `strHost`, `strScheme`. However, none of the calls to this method makes use of them, and for some, like `strScheme`, `strHost` and `strRMAPrefix`, it seems like they are not really variable in the context of the Allen Brain Observatory Api. Was there any past scenario where these were useful, or is there any future scenario where they might be put to use? 
+* In the `bot.internal.cache/CachedApiCall` method, there are a lot of optional arguments, like: `nPageSize`, `strFormat`, `strRMAPrefix`, `strHost`, `strScheme`. However, none of the calls to this method makes use of them, and for some, like `strScheme`, `strHost` and `strRMAPrefix`, it seems like they are not really variable in the context of the Allen Brain Observatory Api. Was there any past scenario where these were useful, or is there any future scenario where they might be put to use?
+   * DM: This was my conservative implementation, as I learned how to use the back-end HTTP API. Future-proofing in case Allen changes the way the API should be accessed?
 * Do you know if there exists documentation for the RMA API that is specific for the brain observatory? Or is the current API calls in matlab derived from the python toolbox?
+   * DM: Unknown to me
 * Is there a reason why behavioral data and pupil data are not added as linked files? Are they not available as `well_known_files` from the API?
 
 ## VI
