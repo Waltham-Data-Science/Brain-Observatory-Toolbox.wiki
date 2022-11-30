@@ -37,3 +37,7 @@ General syntax suggestions:
 
 ## VI
 * Are there H5 files in the Visual Coding 2P dataset at this point? The "SessH5" linked file appears defunct in various ophys sessions I've retrieved lately. 
+The files exist in the data repository, and they contain analysis data, more specifically metrics about individual cells (rois). I don't think these data are used anywhere in matlab bot, but I imagine they could be in the future. 
+
+The autodownload of these files are turned off, so they are not available through bot, and they also don't appear to have any implemented linked properties.
+
