@@ -23,6 +23,10 @@ General syntax suggestions:
 * To give the manifests more of a matlab flavour I would suggest to rename the item table properties like ‘ophys_sessions' or ‘ephys_sessions' to ‘Sessions’.
 * Following the same line, internally in the classes (manifest classes, but also others) to consistently refer to objects of the class with the variable name obj instead of various acronyms that are specific to specific classes.
 
+### OnDemandProps
+* In the bot.item.internal.mixin.OnDemandProps/fetch_cached method: a) If a property has previously been marked as Unavailable, right now a new attempt at fetching the property will not do anything. Maybe this makes sense in some circumstances, but I wonder if it would make more sense to make another attempt at fetching the property value. For example, I used the OnDemand properties for the Manifest classes, and sometimes there might be aborted file downloads that causes the property not to be cached. In these cases I want to reference the property again and hopefully fetch the value again. Does this make sense?
+
+* This is may be more from the developer’s point of view, but related to above, if the attempt at fetching the OnDemand property value fails, the error is now caught, but there is no indication to the user that it failed. Would it be better the throw an error if fetching a property fails? As a practical example, in issue #155 someone experienced a bug, but the error message was unrelated to the point of failure because the actual error was caught silently. This makes it also harder to debug such cases.
 
 ### Caching / API
 * In the `bot.internal.cache/CachedApiCall` method, there are a lot of optional arguments, like: `nPageSize`, `strFormat`, `strRMAPrefix`, `strHost`, `strScheme`. However, none of the calls to this method makes use of them, and for some, like `strScheme`, `strHost` and `strRMAPrefix`, it seems like they are not really variable in the context of the Allen Brain Observatory Api. Was there any past scenario where these were useful, or is there any future scenario where they might be put to use?
