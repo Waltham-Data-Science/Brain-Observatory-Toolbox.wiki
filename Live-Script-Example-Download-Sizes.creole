@@ -1,0 +1,11 @@
+|**Dataset**|**Example**|**Download Total**|**NWB File Breakdown**|**Comments**|
+|Ophys|Quickstart|0.4 GB|Ophys Session (0.4GB)||
+|Ophys|Demo|0.4 GB|Ophys Session (0.4GB)|Same as quickstart download, no new data|
+|Ophys|Tutorial|0.4 GB|Ophys Session (0.4GB)|Same as quickstart download, no new data|
+|Both|Behavior Tutorial|3.1 GB|Ephys Session (2.7GB) + Ophys Session (0.4GB)||
+|Ephys|Quickstart|4.0 GB|Session(1.9GB) + Probe LFP (2.1GB)||
+|Ephys|Demo|4.7 GB|Session (2.7GB) + Probe (2.0GB)||
+|Ephys|Tutorial|4.9 GB|Session (2.7GB) + Probe LFP (2.2GB)||
+
+
+//Last updated: 02/20/2023//
