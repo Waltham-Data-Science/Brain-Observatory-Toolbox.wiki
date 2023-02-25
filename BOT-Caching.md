@@ -47,6 +47,18 @@ Lazy-load property values* are stored in the `property_cache` property of the `O
 
 (*) At moment specifically for linked file properties
 
+## Resetting cache
+
+There are two internal methods for clearing the cache (cloud and object cache):
+
+1) `bot.internal.cache.clearInMemoryCache() `
+Clears the cache from memory by resetting singleton instances, persistent variables and memoized functions.
+
+2) `bot.internal.cache.reset()`
+This will completely reset the cache, by first clearing the cache from memory using the function above AND ALSO delete all the cached content from disk.
+
+It is also possible to use the method `bot.internal.reset`. This, in addition to resetting the cache (point 2), also resets the preferences.
+
 ## Future Possibilities
 
 ### Property Value File Caching ([Issue #79](https://github.com/emeyers/Brain-Observatory-Toolbox/issues/79)]
