@@ -47,7 +47,7 @@ Lazy-load property values* are stored in the `property_cache` property of the `O
 
 (*) At moment specifically for linked file properties
 
-## Resetting cache
+## Resetting Cache
 
 There are two internal methods for clearing the cache (cloud and object cache):
 
