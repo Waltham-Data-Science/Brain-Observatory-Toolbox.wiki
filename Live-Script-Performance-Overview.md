@@ -1,0 +1,28 @@
+# Brain-Observatory-Toolbox v0.9.3
+
+| Platform \ Live script|Ephys Quickstart|Ophys Quickstart|Ephys Demo|Ophys Demo|Ephys Tutorial |Ophys Tutorial |
+|----|----:|----:|----:|----:|----:|----:|
+|MATLAB Online (1st run)|255 sec|120 sec|N/A|124 sec|356 sec|116 sec|
+|MATLAB Online (2nd run)|1.7 sec|0.73 sec|N/A|6.8 sec|29 sec|0.66 sec|
+|DandiHub (1st run)|226 sec|103 sec|454 sec|N/A|289 sec|101 sec|
+|DandiHub (2nd run)|2.8 sec|0.82 sec|201 sec|N/A|33 sec|0.93 sec|
+|Local machine(*) (1st run)|440 sec|215 sec|599 sec|192 sec|747 sec|212 sec|
+|Local machine(*) (2nd run)|0.97 sec|0.86 sec|73 sec|5.1 sec|30 sec|0.55 sec|
+
+\(*) Local machine refers to a Mac 2021 M1 Pro (3.2 GHz 10 core CPU / 16GB Memory)
+
+## Summary
+
+For each 1st run, the cache was completely reset and both the item tables and the NWB files had to be downloaded. For each second run, all the files are present, but the items are recreated and so the OnDemandProperties are retrieved from file.
+
+On MATLAB Online, the `EphysDemo` can currently not be run due to timeout or memory issues. The `EphysTutorial` sometimes runs, but other times will error (h5 file related error). On DandiHub the `OphysDemo` can not be run because some MATLAB toolboxes are missing (Image Processing Toolbox, Statistics and Machine Learning Toolbox).
+
+On online MATLAB instances, download speeds are quite reliable, but on the local machine they vary a lot. All the Ophys live scripts are quick to run if the data are already available. The Ophys live scripts all use the same session item, so in practice if a user runs one of the live scripts, the remaining ones will be quick to run. This is not the case for the Ephys live scripts, where each live script uses a different session item.
+
+## Improvements
+
+ - The most significant improvement will be to update all the Ephys live scripts to use the same session item, and to make sure this session item still satisfies the scientific narrative of the live scripts.
+
+ - Additionally, for the EphysDemo, improvements can be made to the `EphysSession/getPresentationwiseSpikeCounts` method, more specifically to the local function `zlclFindSpikeCounts`. On the local machine, runtime for this method was reduced from ~27 sec to ~1 sec with targeted modifications to the underlying functions. 
+
+- It is also possible to reconsider whether to include the retrieval of LFP (and/or CSD data) in the Ephys live scripts (Demo+Tutorial). These data are big and take a long time both to download and to load from file, while the current examples using these data are very minimal. It is also possible to consider whether the usage of LFP/CSD data deserves a separate live script.
