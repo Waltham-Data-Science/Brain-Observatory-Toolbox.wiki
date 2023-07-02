@@ -27,6 +27,8 @@ On online MATLAB instances, download speeds are quite reliable, but on the local
 
 - It is also possible to consider whether to exclude the sections on LFP / CSD data in the Ephys live scripts (Demo+Tutorial). These data are large and take a long time both to download and to load from file, while the current examples using these data are minimal. An alternative is to create an additional live script showing the usage of LFP/CSD data.
 
+- A significant contribution to the runtime of the Ophys live scripts is the downloading and parsing of the ophys metadata (item tables), specifically the cell metadata (cell_metadata.json). This could be improved if the metadata were available in a different file format, i.e csv. This is raised as an [issue](https://github.com/AllenInstitute/AllenSDK/issues/2694) on the Allen SDK GitHub repository. Fetching the item tables for the Ophys dataset takes ~80 seconds on DandiHub, about 80% of the total runtime.
+
 
 # Brain-Observatory-Toolbox v0.9.4 - preliminary results.
 
