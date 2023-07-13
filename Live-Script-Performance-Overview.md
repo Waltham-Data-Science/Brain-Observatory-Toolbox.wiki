@@ -1,23 +1,36 @@
 # Brain-Observatory-Toolbox v0.9.3
-
+The following table shows the runtime for many of the live scripts across different platforms for v0.9.3:
 | Platform \ Live script|Ephys Quickstart|Ophys Quickstart|Ephys Demo|Ophys Demo|Ephys Tutorial |Ophys Tutorial |
 |----|----:|----:|----:|----:|----:|----:|
 |MATLAB Online (1st run)|255 sec|120 sec|N/A|124 sec|356 sec|116 sec|
 |MATLAB Online (2nd run)|1.7 sec|0.73 sec|N/A|6.8 sec|29 sec|0.66 sec|
-|DandiHub (1st run)|226 sec|103 sec|454 sec|N/A|289 sec|101 sec|
+|DandiHub (1st run)|229 sec | 111 sec | 446 sec | 127 sec | 296 sec | 109 sec|
 |DandiHub (2nd run)|2.8 sec|0.82 sec|192 sec|N/A|33 sec|0.93 sec|
 |Local machine(*) (1st run)|440 sec|215 sec|599 sec|192 sec|747 sec|212 sec|
 |Local machine(*) (2nd run)|0.97 sec|0.86 sec|73 sec|5.1 sec|30 sec|0.55 sec|
 
-\(*) Local machine refers to a 2021 MacBook M1 Pro (3.2 GHz 10 core CPU / 16GB Memory)
+\(*) Local machine refers to a 2021 MacBook M1 Pro (3.2 GHz 10 core CPU / 16GB Memory, 100Mbps)
 
 ## Summary
 
 For each 1st run, the cache was completely reset and both the item tables and the NWB files had to be downloaded. For each 2nd run, all the files are present, but the items are recreated and so the OnDemandProperties are retrieved from file.
 
-On MATLAB Online, the `EphysDemo` can currently not be run due to timeout or memory issues. The `EphysTutorial` sometimes runs, but other times will error (h5 file related error). On DandiHub the `OphysDemo` can not be run because some MATLAB toolboxes are missing (Image Processing Toolbox, Statistics and Machine Learning Toolbox).
+On MATLAB Online, the `EphysDemo` can currently not be run due to timeout or memory issues. The `EphysTutorial` sometimes runs, but other times will error (h5 file related error). ~~On DandiHub the `OphysDemo` can not be run because some MATLAB toolboxes are missing (Image Processing Toolbox, Statistics and Machine Learning Toolbox).~~
 
 On online MATLAB instances, download speeds are quite reliable, but on the local machine they vary a lot. All the Ophys live scripts are quick to run if the data are already available. The Ophys live scripts all use the same session item, so in practice if a user runs one of the live scripts, the remaining ones will be quick to run. This is not the case for the Ephys live scripts, where each live script uses a different session item.
+
+## Metadata download / cache retrieval
+A significant portion of the runtime for the live scripts is the download/retrieval of metadata. The table below shows the time to download (1st run) or retrieve metadata from cache (2nd run).
+| Platform \ Dataset|Ephys Metadata|Ophys Metadata|
+|----|----:|----:|
+|MATLAB Online (1st run)|56 sec|99 sec|
+|MATLAB Online (2nd run)|11 sec|4 sec|
+|DandiHub (1st run)|79 sec|95 sec|
+|DandiHub (2nd run)|13 sec|4 sec|
+|Local machine(*) (1st run)|52 sec|171 sec|
+|Local machine(*) (2nd run)|12 sec|4 sec|
+
+(*) Local machine refers to a 2021 MacBook M1 Pro (3.2 GHz 10 core CPU / 16GB Memory, 100Mbps)
 
 ## Improvements
 
@@ -33,6 +46,19 @@ On online MATLAB instances, download speeds are quite reliable, but on the local
 
 # Brain-Observatory-Toolbox v0.9.4 - preliminary results.
 
+The following table shows the runtime for many of the live scripts across different platforms for v0.9.4:
+| Platform \ Live script|Ephys Quickstart|Ophys Quickstart|Ephys Demo|Ophys Demo|Ephys Tutorial |Ophys Tutorial |
+|----|----:|----:|----:|----:|----:|----:|
+|MATLAB Online (1st run)|N/A |N/A |N/A| N/A|N/A|N/A|
+|MATLAB Online (2nd run)|N/A |N/A |N/A| N/A|N/A|N/A|
+|DandiHub (1st run)|166 sec | 114 sec | 328 sec | 131 sec | 204 sec | 113 sec|
+|DandiHub (2nd run)|14 sec | 5 sec | 85 sec | 23 sec | 45 sec | 5 sec|
+|Local machine(*) (1st run)|364 sec | 252 sec | 776 sec | 277 sec | 366 sec | 205 sec|
+|Local machine(*) (2nd run)|12 sec | 6 sec | 58 sec | 9 sec | 48 sec | 4 sec|
+
+\(*) Local machine refers to a 2021 MacBook M1 Pro (3.2 GHz 10 core CPU / 16GB Memory, 100Mbps)
+
+## Example incorporating suggestions for improvements applied to EphysDemo
 
 The following results are for the `EphysDemo` live script tested on DandiHub. Some of the modifications are also possible for the `EphysTutorial`.
 
