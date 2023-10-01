@@ -4,8 +4,8 @@ The following table shows the runtime for many of the live scripts across differ
 |----|----:|----:|----:|----:|----:|----:|
 |MATLAB Online (1st run)|255 sec|120 sec|N/A|124 sec|356 sec|116 sec|
 |MATLAB Online (2nd run)|1.7 sec|0.73 sec|N/A|6.8 sec|29 sec|0.66 sec|
-|DandiHub (1st run)|229 sec | 111 sec | 446 sec | 127 sec | 296 sec | 109 sec|
-|DandiHub (2nd run)|2.8 sec|0.82 sec|192 sec|N/A|33 sec|0.93 sec|
+|DandiHub (1st run)|253 sec | 117 sec | 465 sec | 121 sec | 327 sec | 104 sec|
+|DandiHub (2nd run)|16 sec | 5 sec | 185 sec | 20 sec | 43 sec | 5 sec|
 |Local machine(*) (1st run)|440 sec|215 sec|599 sec|192 sec|747 sec|212 sec|
 |Local machine(*) (2nd run)|0.97 sec|0.86 sec|73 sec|5.1 sec|30 sec|0.55 sec|
 
@@ -51,8 +51,8 @@ The following table shows the runtime for many of the live scripts across differ
 |----|----:|----:|----:|----:|----:|----:|
 |MATLAB Online (1st run)|N/A |N/A |N/A| N/A|N/A|N/A|
 |MATLAB Online (2nd run)|N/A |N/A |N/A| N/A|N/A|N/A|
-|DandiHub (1st run)|166 sec | 114 sec | 328 sec | 131 sec | 204 sec | 113 sec|
-|DandiHub (2nd run)|14 sec | 5 sec | 85 sec | 23 sec | 45 sec | 5 sec|
+|DandiHub (1st run)|192 sec | 121 sec | 384 sec | 129 sec | 222 sec | 110 sec|
+|DandiHub (2nd run)|16 sec | 6 sec | 85 sec | 26 sec | 46 sec | 6 sec|
 |Local machine(*) (1st run)|364 sec | 252 sec | 776 sec | 277 sec | 366 sec | 205 sec|
 |Local machine(*) (2nd run)|12 sec | 6 sec | 58 sec | 9 sec | 48 sec | 4 sec|
 
