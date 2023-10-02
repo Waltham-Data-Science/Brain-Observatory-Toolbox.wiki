@@ -13,9 +13,9 @@ The following table shows the runtime for many of the live scripts across differ
 
 ## Summary
 
-For each 1st run, the cache was completely reset and both the item tables and the NWB files had to be downloaded. For each 2nd run, all the files are present, but the items are recreated and so the OnDemandProperties are retrieved from file.
+For each 1st run, the cache was completely reset and both the item tables and the NWB files had to be downloaded. For each 2nd run, the file cache is present, but all the in-memory caches are cleared to mimic the experience of starting a new MATLAB session.
 
-On MATLAB Online, the `EphysDemo` can currently not be run due to timeout or memory issues. The `EphysTutorial` sometimes runs, but other times will error (h5 file related error). ~~On DandiHub the `OphysDemo` can not be run because some MATLAB toolboxes are missing (Image Processing Toolbox, Statistics and Machine Learning Toolbox).~~
+On MATLAB Online, the `EphysDemo` can currently not be run due to timeout or memory issues. The `EphysTutorial` sometimes runs, but other times will error (h5 file related error (also memory)). ~~On DandiHub the `OphysDemo` can not be run because some MATLAB toolboxes are missing (Image Processing Toolbox, Statistics and Machine Learning Toolbox).~~
 
 On online MATLAB instances, download speeds are quite reliable, but on the local machine they vary a lot. All the Ophys live scripts are quick to run if the data are already available. The Ophys live scripts all use the same session item, so in practice if a user runs one of the live scripts, the remaining ones will be quick to run. This is not the case for the Ephys live scripts, where each live script uses a different session item.
 
@@ -58,7 +58,7 @@ The following table shows the runtime for many of the live scripts across differ
 
 \(*) Local machine refers to a 2021 MacBook M1 Pro (3.2 GHz 10 core CPU / 16GB Memory, 100Mbps)
 
-\(**) The Ephys live scripts are run using a "scratch" directory, and a second run will take equally long as the first run.
+\(**) The Ephys live scripts on MATLAB Online are run using a "scratch" directory, and a second run will take equally long as the first run.
 
 ## Example incorporating suggestions for improvements applied to EphysDemo
 
