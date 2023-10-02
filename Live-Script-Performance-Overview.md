@@ -2,8 +2,8 @@
 The following table shows the runtime for many of the live scripts across different platforms for v0.9.3:
 | Platform \ Live script|Ephys Quickstart|Ophys Quickstart|Ephys Demo|Ophys Demo|Ephys Tutorial |Ophys Tutorial |
 |----|----:|----:|----:|----:|----:|----:|
-|MATLAB Online (1st run)|255 sec|120 sec|N/A|124 sec|356 sec|116 sec|
-|MATLAB Online (2nd run)|1.7 sec|0.73 sec|N/A|6.8 sec|29 sec|0.66 sec|
+|MATLAB Online (1st run)|246 sec | 119 sec | N/A | 134 sec | 353 sec | 123 sec|
+|MATLAB Online (2nd run)|13 sec | 5 sec | N/A | 10 sec | 295 sec | 5 sec|
 |DandiHub (1st run)|253 sec | 117 sec | 465 sec | 121 sec | 327 sec | 104 sec|
 |DandiHub (2nd run)|16 sec | 5 sec | 185 sec | 20 sec | 43 sec | 5 sec|
 |Local machine(*) (1st run)|440 sec|215 sec|599 sec|192 sec|747 sec|212 sec|
@@ -49,14 +49,16 @@ A significant portion of the runtime for the live scripts is the download/retrie
 The following table shows the runtime for many of the live scripts across different platforms for v0.9.4:
 | Platform \ Live script|Ephys Quickstart|Ophys Quickstart|Ephys Demo|Ophys Demo|Ephys Tutorial |Ophys Tutorial |
 |----|----:|----:|----:|----:|----:|----:|
-|MATLAB Online (1st run)|N/A |N/A |N/A| N/A|N/A|N/A|
-|MATLAB Online (2nd run)|N/A |N/A |N/A| N/A|N/A|N/A|
-|DandiHub (1st run)|192 sec | 121 sec | 384 sec | 129 sec | 222 sec | 110 sec|
-|DandiHub (2nd run)|16 sec | 6 sec | 85 sec | 26 sec | 46 sec | 6 sec|
+|MATLAB Online (1st run) |85 (-161) sec** | 113 sec | 303 sec** | 111 sec | 122 (-231) sec** | 101 sec|
+|MATLAB Online (2nd run) |N/A | 5 sec | N/A | 10 sec | N/A | 5 sec|
+|DandiHub (1st run).     |192 (-60) sec | 121 sec | 384 (-81) sec | 129 sec | 222 (-105) sec | 110 sec|
+|DandiHub (2nd run).     |16 sec | 6 sec | 85 (-100) sec | 26 sec | 46 sec | 6 sec|
 |Local machine(*) (1st run)|364 sec | 252 sec | 776 sec | 277 sec | 366 sec | 205 sec|
 |Local machine(*) (2nd run)|12 sec | 6 sec | 58 sec | 9 sec | 48 sec | 4 sec|
 
 \(*) Local machine refers to a 2021 MacBook M1 Pro (3.2 GHz 10 core CPU / 16GB Memory, 100Mbps)
+
+\(**) The Ephys live scripts are run using a "scratch" directory, and a second run will take equally long as the first run.
 
 ## Example incorporating suggestions for improvements applied to EphysDemo
 
